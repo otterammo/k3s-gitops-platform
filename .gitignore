@@ -1,0 +1,30 @@
+# Secrets and credentials
+.env
+*.pem
+*.key
+.secret*
+.credential*
+*secret.yml
+*credential.yml
+
+# Kubernetes access
+kubeconfig
+*.kubeconfig
+
+# Logs and temp
+*.log
+*.retry
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

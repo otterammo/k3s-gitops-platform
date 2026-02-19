@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jellyfin
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "30"
+spec:
+  project: applications
+  sources:
+    # Official Jellyfin helm chart
+    - repoURL: https://jellyfin.github.io/jellyfin-helm
+      chart: jellyfin
+      targetRevision: ">=0.0.0"  # Auto-update to latest chart version
+      helm:
+        valueFiles:
+          - $values/helm/values.yaml
+    # Custom values from k3s-jellyfin repository
+    - repoURL: ${REPO_JELLYFIN}
+      targetRevision: main
+      ref: values
+    # PVC manifests (deployed separately to ensure they exist first)
+    - repoURL: ${REPO_JELLYFIN}
+      targetRevision: main
+      path: manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jellyfin
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
