@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT_DIR/scripts/lib/kubeconfig.sh"
 
 GREEN="\033[0;32m"
 YELLOW="\033[1;33m"
@@ -15,13 +16,7 @@ if [ -f "$ROOT_DIR/.env" ]; then
 fi
 set +a
 
-: "${KUBECONFIG:=$ROOT_DIR/kubeconfig}"
-export KUBECONFIG
-
-if [ ! -f "$KUBECONFIG" ]; then
-  echo -e "${RED}Error: kubeconfig not found${NC}"
-  exit 1
-fi
+ensure_kubeconfig "$ROOT_DIR/kubeconfig"
 
 # Verify ArgoCD is running
 if ! kubectl get namespace argocd > /dev/null 2>&1; then

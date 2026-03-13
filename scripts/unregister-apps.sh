@@ -3,19 +3,14 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMPLATE_DIR="$ROOT_DIR/manifests/bootstrap"
+source "$ROOT_DIR/scripts/lib/kubeconfig.sh"
 
 GREEN="\033[0;32m"
 YELLOW="\033[1;33m"
 RED="\033[0;31m"
 NC="\033[0m"
 
-: "${KUBECONFIG:=$ROOT_DIR/kubeconfig}"
-export KUBECONFIG
-
-if [ ! -f "$KUBECONFIG" ]; then
-  echo -e "${RED}Error: kubeconfig not found${NC}"
-  exit 1
-fi
+ensure_kubeconfig "$ROOT_DIR/kubeconfig"
 
 if ! kubectl get namespace argocd > /dev/null 2>&1; then
   echo -e "${YELLOW}ArgoCD namespace not found; nothing to unregister${NC}"
