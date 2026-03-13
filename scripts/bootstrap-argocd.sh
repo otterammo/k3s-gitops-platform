@@ -29,6 +29,10 @@ ARGOCD_NODEPORT=$(kubectl -n argocd get svc argocd-server-tailscale -o jsonpath=
 
 # Control plane Tailscale IP from .env (set CONTROL_PLANE_TS_IP in .env or environment)
 CONTROL_PLANE_TS_IP="${CONTROL_PLANE_TS_IP:-}"
+CONTROL_PLANE_TS_HOST="${CONTROL_PLANE_TS_IP#http://}"
+CONTROL_PLANE_TS_HOST="${CONTROL_PLANE_TS_HOST#https://}"
+CONTROL_PLANE_TS_HOST="${CONTROL_PLANE_TS_HOST%%/*}"
+CONTROL_PLANE_TS_HOST="${CONTROL_PLANE_TS_HOST%%:*}"
 
 echo ""
 echo -e "${GREEN}ArgoCD installed successfully!${NC}"
@@ -36,9 +40,9 @@ echo ""
 ARGOCD_PASSWORD=$(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d 2>/dev/null || echo "(already changed)")
 echo -e "Admin password: ${YELLOW}${ARGOCD_PASSWORD}${NC}"
 echo ""
-if [ -n "$CONTROL_PLANE_TS_IP" ]; then
+if [ -n "$CONTROL_PLANE_TS_HOST" ]; then
   echo -e "Access UI on Tailnet:"
-  echo -e "  ${YELLOW}https://${CONTROL_PLANE_TS_IP}:${ARGOCD_NODEPORT:-<nodeport>}${NC}"
+  echo -e "  ${YELLOW}https://${CONTROL_PLANE_TS_HOST}:${ARGOCD_NODEPORT:-<nodeport>}${NC}"
 else
   echo -e "${YELLOW}Access via Tailscale IP (set CONTROL_PLANE_TS_IP in .env):${NC}"
   echo -e "  https://<tailscale-ip>:${ARGOCD_NODEPORT:-<nodeport>}"
