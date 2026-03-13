@@ -1,4 +1,10 @@
 ##@ GitOps
+all: ## Run full GitOps bootstrap (ArgoCD, secrets, apps, status)
+	@$(MAKE) bootstrap-argocd
+	@$(MAKE) create-all-secrets
+	@$(MAKE) register-apps
+	@$(MAKE) gitops-status
+
 bootstrap-argocd: ## Install ArgoCD on the cluster
 	@echo "$(GREEN)Bootstrapping ArgoCD...$(NC)"
 	@bash scripts/bootstrap-argocd.sh
@@ -46,4 +52,4 @@ gitops-destroy: ## Remove ArgoCD and all managed applications
 	@$(KUBE) delete namespace argocd --timeout=120s 2>/dev/null || echo "ArgoCD namespace already removed"
 	@echo "$(GREEN)ArgoCD removed$(NC)"
 
-PHONY += bootstrap-argocd unbootstrap-argocd create-all-secrets delete-all-secrets register-apps unregister-apps gitops-status gitops-destroy
+PHONY += all bootstrap-argocd unbootstrap-argocd create-all-secrets delete-all-secrets register-apps unregister-apps gitops-status gitops-destroy

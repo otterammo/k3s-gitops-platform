@@ -24,6 +24,7 @@ make bootstrap-argocd      # Install ArgoCD
 make create-all-secrets    # Create Tailscale/MinIO/Longhorn secrets
 make register-apps         # Register app repos with ArgoCD
 make gitops-status         # Check sync status
+make all                   # Run full GitOps bootstrap flow
 ```
 
 ### Undo targets
