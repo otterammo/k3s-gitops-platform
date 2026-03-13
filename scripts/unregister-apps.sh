@@ -9,7 +9,8 @@ YELLOW="\033[1;33m"
 RED="\033[0;31m"
 NC="\033[0m"
 
-export KUBECONFIG="$ROOT_DIR/kubeconfig"
+: "${KUBECONFIG:=$ROOT_DIR/kubeconfig}"
+export KUBECONFIG
 
 if [ ! -f "$KUBECONFIG" ]; then
   echo -e "${RED}Error: kubeconfig not found${NC}"

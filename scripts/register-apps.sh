@@ -15,7 +15,8 @@ if [ -f "$ROOT_DIR/.env" ]; then
 fi
 set +a
 
-export KUBECONFIG="$ROOT_DIR/kubeconfig"
+: "${KUBECONFIG:=$ROOT_DIR/kubeconfig}"
+export KUBECONFIG
 
 if [ ! -f "$KUBECONFIG" ]; then
   echo -e "${RED}Error: kubeconfig not found${NC}"
